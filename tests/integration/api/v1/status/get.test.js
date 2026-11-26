@@ -1,3 +1,6 @@
+import database from "infra/database.js";
+//const database = require("infra/database.js");
+
 const PORT = "http://localhost:3000";
 
 test("GET to /api/v1/status should return 200", async () => {
@@ -43,4 +46,5 @@ test("GET to /api/v1/status should return db_connections_used", async () => {
   expect(opened_connections).toBeDefined();
   expect(opened_connections).toBeLessThanOrEqual(max_db_connections);
   expect(opened_connections).toBe(1);
+  expect(responseBody.length).toBeGreaterThan(0);
 });
